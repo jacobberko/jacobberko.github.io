@@ -2255,6 +2255,18 @@ body[data-page="code"] .project-badge {
   padding: 0.8rem 1rem;
 }
 
+.project-actions {
+  display: flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 1.5rem;
+}
+
+body[data-page="code"] .project-actions .project-card__link {
+  margin-top: 0;
+}
+
 body[data-page="code"] .project-meta {
   flex-wrap: wrap;
 }

@@ -138,8 +138,17 @@ description: Explore Jacob Berko’s iOS apps, Filely for macOS, autonomous robo
                     <ul class="tag-list" aria-label="{{ project.name | escape }} technologies">
                         {% for tag in project.tags %}<li class="tag">{{ tag | escape }}</li>{% endfor %}
                     </ul>
-                    {% if project.repository %}
-                    {% include project-files.html %}
+                    {% if project.website or project.repository %}
+                    <div class="project-actions">
+                        {% if project.website %}
+                        <a class="cta cta--dark project-card__link" href="{{ project.website | escape }}"
+                           target="_blank" rel="noopener noreferrer"
+                           aria-label="Visit {{ project.name | escape }} website (opens in a new tab)">Visit Website <span aria-hidden="true">↗</span></a>
+                        {% endif %}
+                        {% if project.repository %}
+                        {% include project-files.html %}
+                        {% endif %}
+                    </div>
                     {% endif %}
                 </div>
             </article>
