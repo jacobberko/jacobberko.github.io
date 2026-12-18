@@ -1,0 +1,84 @@
+- id: pace
+  name: PACE
+  details: [2026, iPhone, Apple Watch]
+  description: >-
+    Plan a course on your iPhone or import a GPX file, then set a target finish time.
+    As you run, PACE on Apple Watch shows your predicted finish time and how many
+    seconds you’re ahead or behind.
+  features: [Course planning, Live pacing, Mile splits]
+  store: https://apps.apple.com/us/app/pace-race-day-companion/id6846829395
+  screens:
+    - file: pace-race-day.webp
+      thumb: pace-race-day-thumb.webp
+      alt: PACE showing the Reservoir Loop course and live pace on Apple Watch
+    - file: pace-generate.webp
+      thumb: pace-generate-thumb.webp
+      alt: Creating a 10K loop from a pin in Central Park
+    - file: pace-splits.webp
+      thumb: pace-splits-thumb.webp
+      alt: Comparing a 5K finish time and mile splits with the race goal
+
+- id: lift
+  name: LIFT
+  details: [2026, iPhone, iPad]
+  description: >-
+    Log each set, reorder exercises as equipment frees up, and check your rest timer
+    on the Lock Screen. LIFT keeps separate records for machines and dumbbells
+    so you know which weight to try next.
+  features: [Workout log, Rest timer, Progress charts]
+  store: https://apps.apple.com/us/app/lift-training-journal/id6845802247
+  screens:
+    - file: lift-exercise.webp
+      thumb: lift-exercise-thumb.webp
+      alt: Logging chest presses in LIFT with a Lock Screen rest timer
+    - file: lift-workout.webp
+      thumb: lift-workout-thumb.webp
+      alt: Push Day workout with completed sets under each exercise
+    - file: lift-progress.webp
+      thumb: lift-progress-thumb.webp
+      alt: Chart of the heaviest chest press recorded in each workout
+
+- id: the_move
+  name: The Move
+  details: ["Ithaca, NY", Local discovery, iOS]
+  status: In beta
+  description: >-
+    The Move brings Ithaca’s local events into one live feed. People can share a campus
+    pop-up, find a show nearby, or browse the map for places that are still open.
+  features: [Local events, Real-time feed, Community-curated]
+  screens:
+    - file: themove.png
+      thumb: themove-thumb.webp
+      alt: The Move home screen with a karaoke night and venues open late
+    - file: themove2.png
+      thumb: themove2-thumb.webp
+      alt: Profile with appearance controls, exploration progress, and badges
+    - file: themove3.png
+      thumb: themove3-thumb.webp
+      alt: Map of places to explore around Ithaca
+    - file: themove4.png
+      thumb: themove4-thumb.webp
+      alt: Searches for study spots, live music, and nature
+
+- id: satisfy
+  name: Satisfy! Game
+  details: [Built in 2022, Launched in 2025, iOS]
+  description: >-
+    Winner of the 2022 Google Change the Game Award. In Satisfy, each of 20 handcrafted
+    puzzles brings another part of an illustrated map to life. Players direct light,
+    balance objects, and follow rhythms with help from sound and haptic feedback.
+    The full game works offline.
+  features: [20 puzzles, Evolving map, Sound + haptics, Fully offline]
+  screens:
+    - file: satisfy-world-map.jpg
+      thumb: satisfy-world-map-thumb.webp
+      alt: Satisfy’s illustrated world map with puzzle locations
+    - file: satisfy-light-vault.jpg
+      thumb: satisfy-light-vault-thumb.webp
+      alt: Directing light in the Light Vault puzzle
+    - file: satisfy-sliding-coast.jpg
+      thumb: satisfy-sliding-coast-thumb.webp
+      alt: Building a path through the Sliding Coast puzzle
+    - file: satisfy-finished-map.jpg
+      thumb: satisfy-finished-map-thumb.webp
+      alt: The completed world map with every puzzle solved

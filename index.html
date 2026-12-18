@@ -1,8 +1,8 @@
 ---
 layout: default
-title: Jacob Berko — Software Engineer, Founder & Creative
+title: Jacob Berko — Software Engineer at Google
 section: home
-description: Cornell computer science student building software, businesses, and creative projects.
+description: Jacob Berko is a software engineer at Google, founder of Throttle AI, and creator of PACE and LIFT. Explore his software, music, and photography.
 ---
 <div class="page-shell home-page home-story">
   {% include home-hero.html %}
@@ -17,6 +17,7 @@ description: Cornell computer science student building software, businesses, and
     {%- assign story_bio_total = story_bio_total | plus: story_n -%}
   {%- endfor -%}
   {%- assign story_timeline = story_profile.experience | reverse -%}
+  {%- assign story_current_year = site.time | date: "%Y" -%}
   {%- assign story_roles = story_timeline | size -%}
   {%- assign story_roles2 = story_roles | prepend: "0" | slice: -2, 2 -%}
   {%- assign story_first = story_timeline | first -%}
@@ -141,10 +142,10 @@ description: Cornell computer science student building software, businesses, and
             <p class="story-bio__count">Words <b data-story-words>000</b> / <span data-story-words-total>000</span></p>
             <span class="story-bio__progress"><i></i></span>
             <ul class="story-bio__keys">
-              <li data-story-key="cornell">Cornell</li>
-              <li data-story-key="throttle">Throttle AI</li>
-              <li data-story-key="ktp">Kappa Theta Pi</li>
               <li data-story-key="google">Google</li>
+              <li data-story-key="throttle">Throttle AI</li>
+              <li data-story-key="cornell">Cornell</li>
+              <li data-story-key="ktp">Kappa Theta Pi</li>
             </ul>
           </div>
         </div>
@@ -181,13 +182,13 @@ description: Cornell computer science student building software, businesses, and
                 {%- for item in story_timeline %}
                 {%- assign story_side = forloop.index0 | modulo: 2 -%}
                 {%- assign story_idx = forloop.index | prepend: "0" | slice: -2, 2 %}
-                <li class="story-card{% if forloop.last %} story-card--finale{% endif %}" style="--k: {{ forloop.index0 }}; --side: {% if story_side == 0 %}-1{% else %}1{% endif %}" data-story-card data-year="{{ item.year }}" data-org="{{ item.org | escape }}">
+                <li class="story-card{% if forloop.last %} story-card--finale{% endif %}" style="--k: {{ forloop.index0 }}; --side: {% if story_side == 0 %}-1{% else %}1{% endif %}" data-story-card data-year="{{ item.year | default: story_current_year }}" data-org="{{ item.org | escape }}">
                   <span class="story-card__stem" aria-hidden="true"></span>
                   <span class="story-card__node" aria-hidden="true"></span>
                   <div class="story-card__body">
                     <div class="story-card__bar" aria-hidden="true"><span class="story-tab__dots"><i></i><i></i><i></i></span><span>LOG_{{ story_idx }}.TXT</span><span>{{ story_idx }}/{{ story_roles2 }}</span></div>
                     <div class="story-card__content">
-                      <p class="story-card__year"><time>{{ item.year }}</time></p>
+                      <p class="story-card__year">{% if item.year %}<time>{{ item.year }}</time>{% else %}Present{% endif %}</p>
                       <h3>{{ item.org }}</h3>
                       <p class="story-card__role">{{ item.role }}</p>
                     </div>

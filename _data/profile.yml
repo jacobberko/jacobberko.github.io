@@ -1,7 +1,7 @@
 # Home-page content. The scroll story in index.html is built from this file.
 bio:
   - label: "TECH + BUSINESS"
-    text: "I’m a Masters student at Cornell University studying Computer Science with a minor in Business. I’ve always loved the intersection of technology and business, a passion that drives my work as President of Kappa Theta Pi, founder of Throttle AI, and my 2026 Software Engineering Internship at Google."
+    text: "I’m a software engineer at Google and the founder of Throttle AI. At Cornell University, I studied computer science, minored in business, and led Kappa Theta Pi. Outside of work, I build iOS apps, produce electronic music, and take photos."
 
 # The ticker at the top of the story, in this order.
 disciplines:
@@ -23,6 +23,8 @@ disciplines:
   - "TECH + BUSINESS"
 
 experience:
+  - org: "Google"
+    role: "Software Engineer · Full-time"
   - year: 2026
     org: "Google"
     role: "Software Engineering Intern"

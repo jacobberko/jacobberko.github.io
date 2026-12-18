@@ -134,7 +134,7 @@
       }
     });
 
-    const desktopNav = window.matchMedia("(min-width: 901px)");
+    const desktopNav = window.matchMedia("(min-width: 1081px)");
     function resetMobileNav(event) {
       if (!event.matches) return;
       body.classList.remove("nav-open");

@@ -2,7 +2,7 @@
 layout: default
 title: Coding Projects — Jacob Berko
 section: code
-description: Software projects by Jacob Berko across Swift, OCaml, Java, Python, and the web.
+description: Explore PACE, LIFT, The Move, and Satisfy, plus Jacob Berko’s work in machine learning, algorithms, and games.
 ---
 
 <div class="page-shell" data-page="code">
@@ -13,338 +13,74 @@ description: Software projects by Jacob Berko across Swift, OCaml, Java, Python,
             <span class="display-title__line">projects.</span>
         </h1>
         <p class="hero-copy">
-            A scan-friendly index of mobile apps, functional programming projects, algorithms, games, and web work
-            built from 2022 through 2026.
+            My latest apps are <a href="#pace">PACE</a> for race day and <a href="#lift">LIFT</a> for the gym.
         </p>
 
         <div class="stat-strip" aria-label="Project archive at a glance">
             <div class="stat-item">
-                <strong>10</strong>
+                <strong>{{ site.data.apps | size | plus: 7 }}</strong>
                 <span>projects</span>
             </div>
             <div class="stat-item">
-                <strong>05</strong>
-                <span>technology areas</span>
+                <strong>{{ site.data.apps | size }}</strong>
+                <span>iOS apps</span>
             </div>
             <div class="stat-item">
-                <strong>2022-2026</strong>
-                <span>build archive</span>
+                <strong>2022–26</strong>
+                <span>archive</span>
             </div>
         </div>
     </header>
 
     <section class="section-block" id="featured-projects" aria-labelledby="featured-projects-title">
-            <div class="section-header reveal">
-                <p class="section-kicker">01 / SHIPPED SOFTWARE</p>
-                <h2 id="featured-projects-title">Available on iOS</h2>
-                <p class="section-summary">Four iOS apps built around movement, focus, and everyday utility.</p>
-            </div>
+        <div class="section-header reveal">
+            <p class="section-kicker">01 / MOBILE</p>
+            <h2 id="featured-projects-title">iOS apps</h2>
+        </div>
 
-            <div class="project-grid project-grid--featured">
-                <article class="project-card project-card--featured tilt-card reveal">
-                    <div class="project-media project-media--phones" data-cursor-tone="dark">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>the_move.app / preview</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <div class="project-phone-grid" aria-label="The Move mobile interface screens">
-                                <img
-                                    src="{{ '/code/images/themove.png' | relative_url }}"
-                                    alt="The Move home screen featuring a local karaoke night and open-late venues"
-                                    width="1206"
-                                    height="2622"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/themove2.png' | relative_url }}"
-                                    alt="The Move profile screen with appearance controls, exploration progress, and badges"
-                                    width="1206"
-                                    height="2622"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/themove3.png' | relative_url }}"
-                                    alt="The Move map screen showing local places and exploration progress around Ithaca"
-                                    width="1206"
-                                    height="2622"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/themove4.png' | relative_url }}"
-                                    alt="The Move discovery screen with searches for study spots, live music, nature, and more"
-                                    width="1206"
-                                    height="2622"
-                                    loading="lazy"
-                                    decoding="async">
-                            </div>
+        <div class="project-grid project-grid--featured">
+            {% for app in site.data.apps %}
+            <article class="project-card project-card--featured tilt-card reveal" id="{{ app.id }}" aria-labelledby="{{ app.id }}-title">
+                <div class="project-media project-media--phones" data-cursor-tone="dark">
+                    <div class="window">
+                        <div class="window-bar">
+                            <span>{{ app.id }}.app / preview</span>
+                            <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                        <div class="project-phone-grid" role="group" aria-label="{{ app.name | escape }} screenshots">
+                            {% for screen in app.screens %}
+                            <a href="{{ '/code/images/' | append: screen.file | relative_url }}"
+                               data-lightbox="{{ app.id }}" data-cursor="VIEW" aria-haspopup="dialog">
+                                <img src="{{ '/code/images/' | append: screen.thumb | relative_url }}"
+                                     alt="{{ screen.alt | escape }}" width="420" height="913"
+                                     loading="lazy" decoding="async">
+                            </a>
+                            {% endfor %}
                         </div>
                     </div>
-
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="The Move project details">
-                            <li>In beta</li>
-                            <li>Ithaca, NY</li>
-                            <li>iOS</li>
-                        </ul>
-                        <h3>The Move</h3>
-                        <p>
-                            Now in beta in Ithaca, The Move is a community-curated social platform that
-                            centralizes the best local events into one real-time feed. From underground shows to campus
-                            pop-ups, it helps people find their crowd and discover their city as it happens.
-                        </p>
-                        <ul class="tag-list" aria-label="The Move features">
-                            <li class="tag">Local events</li>
-                            <li class="tag">Real-time feed</li>
-                            <li class="tag">Community-curated</li>
-                        </ul>
-                        <span class="store-badge-availability">In beta</span>
-                    </div>
-                </article>
-
-                <article class="project-card project-card--featured tilt-card reveal">
-                    <div class="project-media project-media--phones" data-cursor-tone="dark">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>earned.app / preview</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <div class="project-phone-grid" aria-label="Earned mobile interface screens">
-                                <img
-                                    src="{{ '/code/images/earned-today.png' | relative_url }}"
-                                    alt="Earned Today screen with readiness, weekly progress, and the next recommended workout"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/earned-train.png' | relative_url }}"
-                                    alt="Earned Train screen showing an adaptive weekly strength plan"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/earned-insights.png' | relative_url }}"
-                                    alt="Earned Insights screen showing strength and training-volume trends"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/earned-active-workout.png' | relative_url }}"
-                                    alt="Earned active workout screen for logging a strength-training session"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="Earned project details">
-                            <li><time datetime="2025">2025</time></li>
-                            <li>SwiftUI</li>
-                            <li>iPhone + Apple Watch</li>
-                        </ul>
-                        <h3>Earned</h3>
-                        <p>
-                            Formerly Fitness Buddy, Earned is a local-first adaptive strength-training app for iPhone
-                            and Apple Watch. It builds a personalized weekly plan, logs every set, advances successful
-                            lifts, and turns workout history into clear readiness, progress, and training-volume insights.
-                        </p>
-                        <p>
-                            HealthKit integration, Live Activities, haptic feedback, and on-device storage keep the
-                            experience useful in the gym without requiring an account or sending training data to a server.
-                        </p>
-                        <ul class="tag-list" aria-label="Earned features">
-                            <li class="tag">Adaptive programming</li>
-                            <li class="tag">Apple Watch</li>
-                            <li class="tag">HealthKit</li>
-                            <li class="tag">Offline-first</li>
-                        </ul>
-                        <a
-                            class="store-badge-link"
-                            href="https://apps.apple.com/us/app/fitness-buddy/id6744622085"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Download Earned on the App Store (opens in a new tab)">
-                            <img
-                                class="store-badge"
-                                src="{{ '/code/images/download.png' | relative_url }}"
-                                alt="Download Earned on the App Store"
-                                width="688"
-                                height="208"
-                                loading="lazy"
-                                decoding="async">
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-card project-card--featured tilt-card reveal">
-                    <div class="project-media project-media--phones" data-cursor-tone="dark">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>routes.app / preview</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <div class="project-phone-grid" aria-label="Routes mobile interface screens">
-                                <img
-                                    src="{{ '/code/images/routes-today.png' | relative_url }}"
-                                    alt="Routes Today screen showing the next run and current training week"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/routes-coach.png' | relative_url }}"
-                                    alt="Routes Coach screen showing an adaptive race-training plan"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/routes-library.png' | relative_url }}"
-                                    alt="Routes route library with saved runs and generated paths"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/routes-profile.png' | relative_url }}"
-                                    alt="Routes profile screen with running preferences and training settings"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="Routes project details">
-                            <li><time datetime="2025">2025</time></li>
-                            <li>SwiftUI</li>
-                            <li>iPhone + Apple Watch</li>
-                        </ul>
-                        <h3>Routes</h3>
-                        <p>
-                            Routes turns “how far should I run?” and “where should I go?” into one focused running
-                            experience. Generate target-distance loops and out-and-backs, then follow an explainable
-                            race plan that adapts conservatively as training changes.
-                        </p>
-                        <p>
-                            Surface, elevation, and path preferences shape each route. Saved routes, GPX export,
-                            Apple Watch support, and private on-device data make it practical from planning through run day.
-                        </p>
-                        <ul class="tag-list" aria-label="Routes features">
-                            <li class="tag">Route generation</li>
-                            <li class="tag">Adaptive coaching</li>
-                            <li class="tag">Apple Watch</li>
-                            <li class="tag">GPX export</li>
-                        </ul>
-                        <a
-                            class="store-badge-link"
-                            href="https://apps.apple.com/us/app/routes/id6746297459"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Download Routes on the App Store (opens in a new tab)">
-                            <img
-                                class="store-badge"
-                                src="{{ '/code/images/download.png' | relative_url }}"
-                                alt="Download Routes on the App Store"
-                                width="688"
-                                height="208"
-                                loading="lazy"
-                                decoding="async">
-                        </a>
-                    </div>
-                </article>
-
-                <article class="project-card project-card--featured tilt-card reveal">
-                    <div class="project-media project-media--phones" data-cursor-tone="dark">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>satisfy.app / preview</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <div class="project-phone-grid" aria-label="Satisfy mobile puzzle screens">
-                                <img
-                                    src="{{ '/code/images/satisfy-world-map.jpg' | relative_url }}"
-                                    alt="Satisfy world map with puzzle locations arranged across an illustrated landscape"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/satisfy-light-vault.jpg' | relative_url }}"
-                                    alt="Satisfy Light Vault puzzle using light and spatial interaction"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/satisfy-sliding-coast.jpg' | relative_url }}"
-                                    alt="Satisfy Sliding Coast puzzle with a tactile route-building interaction"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                                <img
-                                    src="{{ '/code/images/satisfy-finished-map.jpg' | relative_url }}"
-                                    alt="Satisfy completed world map with the full route brought to life"
-                                    width="1320"
-                                    height="2868"
-                                    loading="lazy"
-                                    decoding="async">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="Satisfy project details">
-                            <li>Originally built in 2022</li>
-                            <li>Launched in 2025</li>
-                            <li>iOS puzzle game</li>
-                        </ul>
-                        <h3>Satisfy! Game</h3>
-                        <p>
-                            Winner of the Google Change the Game Award 2022. Satisfy is a tactile puzzle journey built
-                            around one evolving map. Zoom into each part of the world and solve a compact interaction
-                            using light, balance, rhythm, routes, shape, and motion. Every completed puzzle reveals
-                            another piece of the landscape until the full route comes alive.
-                        </p>
-                        <p>
-                            Designed for calm focus, it includes 20 handcrafted puzzles, precise physics-inspired
-                            interactions, responsive sound and haptic feedback, and optional hints. There are no
-                            accounts, advertisements, tracking, or in-app purchases, and the full game works offline.
-                            Take your time. Complete the map. Make every movement satisfy.
-                        </p>
-                        <ul class="tag-list" aria-label="Satisfy features">
-                            <li class="tag">20 handcrafted puzzles</li>
-                            <li class="tag">Evolving map</li>
-                            <li class="tag">Sound + haptics</li>
-                            <li class="tag">Fully offline</li>
-                        </ul>
-                        <a
-                            class="store-badge-link"
-                            href="https://apps.apple.com/ph/app/satisfy-game/id6748092482"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Download Satisfy on the App Store (opens in a new tab)">
-                            <img
-                                class="store-badge"
-                                src="{{ '/code/images/download.png' | relative_url }}"
-                                alt="Download Satisfy on the App Store"
-                                width="688"
-                                height="208"
-                                loading="lazy"
-                                decoding="async">
-                        </a>
-                    </div>
-                </article>
-            </div>
+                </div>
+                <div class="project-body">
+                    <ul class="project-meta" aria-label="{{ app.name | escape }} project details">
+                        {% for detail in app.details %}<li>{{ detail | escape }}</li>{% endfor %}
+                    </ul>
+                    <h3 id="{{ app.id }}-title">{{ app.name | escape }}</h3>
+                    <p>{{ app.description | escape }}</p>
+                    <ul class="tag-list" aria-label="{{ app.name | escape }} features">
+                        {% for feature in app.features %}<li class="tag">{{ feature | escape }}</li>{% endfor %}
+                    </ul>
+                    {% if app.store %}
+                    <a class="store-badge-link" href="{{ app.store }}" target="_blank" rel="noopener noreferrer"
+                       aria-label="Download {{ app.name | escape }} on the App Store (opens in a new tab)">
+                        <img class="store-badge" src="{{ '/code/images/download.png' | relative_url }}"
+                             alt="Download on the App Store" width="688" height="208" loading="lazy" decoding="async">
+                    </a>
+                    {% elsif app.status %}
+                    <span class="store-badge-availability">{{ app.status | escape }}</span>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
     </section>
 
     <section class="section-block" aria-labelledby="project-archive-title">
