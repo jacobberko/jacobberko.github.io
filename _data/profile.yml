@@ -1,7 +1,7 @@
 # Home-page content. The scroll story in index.html is built from this file.
 bio:
   - label: "TECH + BUSINESS"
-    text: "I’m a software engineer at Google and the founder of Throttle AI. At Cornell University, I studied computer science, minored in business, and led Kappa Theta Pi. Outside of work, I build iOS apps, produce electronic music, and take photos."
+    text: "I’m a software engineer at Google and the founder of Throttle AI. At Cornell University, I studied computer science, minored in business, and founded Kappa Theta Pi, a technology fraternity. Outside of work, I build iOS apps, produce electronic music, and write."
 
 # The ticker at the top of the story, in this order.
 disciplines:
