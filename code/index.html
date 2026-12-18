@@ -77,6 +77,9 @@ description: Explore PACE, LIFT, The Move, and Satisfy, plus Jacob Berko’s wor
                     </a>
                     {% elsif app.status %}
                     <span class="store-badge-availability">{{ app.status | escape }}</span>
+                    {% elsif app.repository %}
+                    <a class="store-badge-availability" href="{{ app.repository | escape }}" target="_blank" rel="noopener noreferrer"
+                       aria-label="Project Files for {{ app.name | escape }} on GitHub (opens in a new tab)">Project Files</a>
                     {% endif %}
                 </div>
             </article>
