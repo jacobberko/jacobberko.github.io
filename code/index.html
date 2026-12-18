@@ -141,9 +141,10 @@ description: Explore Jacob Berko’s iOS apps, Filely for macOS, autonomous robo
                     {% if project.website or project.repository %}
                     <div class="project-actions">
                         {% if project.website %}
+                        {% assign website_label = project.website_label | default: 'Visit Website' | escape %}
                         <a class="cta cta--dark project-card__link" href="{{ project.website | escape }}"
                            target="_blank" rel="noopener noreferrer"
-                           aria-label="Visit {{ project.name | escape }} website (opens in a new tab)">Visit Website <span aria-hidden="true">↗</span></a>
+                           aria-label="{{ project.name | escape }} — {{ website_label }} (opens in a new tab)">{{ website_label }} <span aria-hidden="true">↗</span></a>
                         {% endif %}
                         {% if project.repository %}
                         {% include project-files.html %}

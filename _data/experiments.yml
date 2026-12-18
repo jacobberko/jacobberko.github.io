@@ -9,8 +9,8 @@
     suggests up to three files beside Chrome’s file picker. I can preview each
     match before choosing what to attach.
   tags: [SwiftUI, Python, Local search]
-  website: https://jacobberko.com/Filely/
-  repository: https://github.com/jacobberko/Filely
+  website: https://jacobberko.com/Filely/#install
+  website_label: Install on Mac
 
 - id: robot-navigation
   name: Autonomous Robot Navigation
