@@ -1,0 +1,4 @@
+<a class="cta cta--dark project-card__link" href="{{ project.repository | escape }}"
+   target="_blank" rel="noopener noreferrer"
+   {% if project.repository_note %}title="{{ project.repository_note | escape }}"{% endif %}
+   aria-label="Project Files for {{ project.name | escape }} on GitHub{% if project.repository_note %}, {{ project.repository_note | escape }}{% endif %} (opens in a new tab)">Project Files <span aria-hidden="true">↗</span></a>

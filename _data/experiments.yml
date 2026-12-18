@@ -26,8 +26,6 @@
     tests, RRT connected points with straight lines. A* used Dubins curves to
     account for the car’s heading and turning radius.
   tags: [ROS, Particle filter, A*, RRT]
-  repository: https://github.com/SakshamDiwan/cs5750-optimus
-  repository_label: Private repository
 
 - id: dora
   name: DoRA Reimplementation
@@ -64,7 +62,7 @@
     read-status-tracker plugin with REST endpoints and a Bazel/JUnit test suite.
   tags: [Java, TypeScript, Bazel, Gerrit]
   repository: https://github.coecis.cornell.edu/km2285/gerrit-enhancement
-  repository_label: Cornell GitHub
+  repository_note: Cornell sign-in required
 
 - id: sarcasm
   name: Human vs. AI Sarcasm Detection
@@ -98,3 +96,87 @@
     minutes during the six quietest hours of the day and 46.3 minutes during
     the six busiest.
   tags: [MediaWiki, Data streaming, Bootstrapping]
+
+- id: website
+  name: This Website
+  year: 2024
+  details: [HTML, GitHub Pages]
+  window: portfolio_2026.jpg
+  image: site-preview.jpg
+  width: 1600
+  height: 1000
+  alt: Jake Berko portfolio homepage with bold retro-futurist typography and a technical window interface
+  description: >-
+    Developed this website from the ground up and hosted it on GitHub Pages. The project
+    included building the interface with HTML, CSS, and JavaScript, managing version control
+    with Git, and applying web design principles to create an effective and visually appealing site.
+  tags: [HTML, Git, GitHub Pages]
+  repository: https://github.com/jacobberko/jacobberko.github.io
+
+- id: game-of-life
+  name: The Game of Life
+  year: 2024
+  details: [OCaml, Terminal game]
+  window: game_of_life.exe
+  image: gameboard.png
+  width: 2702
+  height: 1380
+  alt: Cornell-themed Game of Life terminal game board
+  description: >-
+    The Game of Life is a project coded in the functional programming language OCaml. The game
+    occurs in the terminal, can be played with one player or two, and is themed around Cornell
+    and Cornell-based experiences.
+  tags: [OCaml, Functional programming, Game design]
+  repository: https://github.com/jacobberko/GameOfLife
+
+- id: little-language-model
+  name: Text Generator “Little Language Model”
+  year: 2023
+  details: [OCaml, NLP]
+  window: little_language_model.ml
+  image: chatW.png
+  width: 930
+  height: 328
+  alt: Little Language Model text generation interface
+  description: >-
+    An interactive language model application developed in OCaml. Trained on a given text
+    corpus, it generates word sequences using n-gram analysis—a technique commonly used in
+    natural language processing. Given a starting sequence of words, the application predicts
+    and outputs a continuation that mimics the style and content of the training corpus.
+  tags: [OCaml, N-grams, Natural language processing]
+
+- id: maze
+  name: Maze Algorithm
+  year: 2023
+  details: [Java, Graph algorithms]
+  window: london_sewer_system.java
+  image: maze.png
+  width: 2002
+  height: 626
+  alt: Maze algorithm visualized in the London Sewer System
+  description: >-
+    Developed and implemented graph algorithms and concurrency techniques within a complex
+    codebase. The primary task simulates navigation through the London Sewer System, represented
+    as a graph. The objective shifts to collecting as much treasure as possible while escaping
+    the maze within a limited number of steps.
+
+    The project emphasizes data structures such as heaps to optimize graph search algorithms,
+    synchronization of concurrent code for efficient execution, and the practical application
+    of theoretical concepts in a real-world scenario.
+  tags: [Java, Graphs, Concurrency, Heaps]
+
+- id: asteroid-shooter
+  name: Asteroid Shooter
+  year: 2022
+  details: [Python, Arcade game]
+  window: asteroid_shooter.py
+  image: planetoids.png
+  width: 1284
+  height: 806
+  alt: Asteroid Shooter arcade game in progress
+  description: >-
+    This project involved developing a unique version of the classic arcade game Asteroids. It
+    began with the basic functionality of a single wave mirroring the classic gameplay, then
+    added enhanced graphics, sound effects, and advanced gameplay elements inspired by iconic
+    shooting games such as Galaxian and Galaga.
+  tags: [Python, Game development, Sound design]

@@ -6,7 +6,6 @@ description: Explore Jacob Berko’s iOS apps, Filely for macOS, autonomous robo
 ---
 
 {% assign experiment_count = site.data.experiments | size %}
-{% assign earlier_count = 5 %}
 <div class="page-shell" data-page="code">
     <header class="page-hero reveal" aria-labelledby="coding-projects-title">
         <p class="eyebrow">BERKO//OS&nbsp;&nbsp;·&nbsp;&nbsp;CODE ARCHIVE</p>
@@ -21,7 +20,7 @@ description: Explore Jacob Berko’s iOS apps, Filely for macOS, autonomous robo
 
         <div class="stat-strip" aria-label="Project archive at a glance">
             <div class="stat-item">
-                <strong>{{ site.data.apps | size | plus: experiment_count | plus: earlier_count }}</strong>
+                <strong>{{ site.data.apps | size | plus: experiment_count }}</strong>
                 <span>projects</span>
             </div>
             <div class="stat-item">
@@ -42,18 +41,18 @@ description: Explore Jacob Berko’s iOS apps, Filely for macOS, autonomous robo
         </div>
 
         <div class="project-grid project-grid--featured">
-            {% for app in site.data.apps %}
-            <article class="project-card project-card--featured tilt-card reveal" id="{{ app.id }}" aria-labelledby="{{ app.id }}-title">
+            {% for project in site.data.apps %}
+            <article class="project-card project-card--featured tilt-card reveal" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
                 <div class="project-media project-media--phones" data-cursor-tone="dark">
                     <div class="window">
                         <div class="window-bar">
-                            <span>{{ app.id }}.app / preview</span>
+                            <span>{{ project.id }}.app / preview</span>
                             <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
                         </div>
-                        <div class="project-phone-grid" role="group" aria-label="{{ app.name | escape }} screenshots">
-                            {% for screen in app.screens %}
+                        <div class="project-phone-grid" role="group" aria-label="{{ project.name | escape }} screenshots">
+                            {% for screen in project.screens %}
                             <a href="{{ '/code/images/' | append: screen.file | relative_url }}"
-                               data-lightbox="{{ app.id }}" data-cursor="VIEW" aria-haspopup="dialog">
+                               data-lightbox="{{ project.id }}" data-cursor="VIEW" aria-haspopup="dialog">
                                 <img src="{{ '/code/images/' | append: screen.thumb | relative_url }}"
                                      alt="{{ screen.alt | escape }}" width="420" height="913"
                                      loading="lazy" decoding="async">
@@ -63,25 +62,24 @@ description: Explore Jacob Berko’s iOS apps, Filely for macOS, autonomous robo
                     </div>
                 </div>
                 <div class="project-body">
-                    <ul class="project-meta" aria-label="{{ app.name | escape }} project details">
-                        {% for detail in app.details %}<li>{{ detail | escape }}</li>{% endfor %}
+                    <ul class="project-meta" aria-label="{{ project.name | escape }} project details">
+                        {% for detail in project.details %}<li>{{ detail | escape }}</li>{% endfor %}
                     </ul>
-                    <h3 id="{{ app.id }}-title">{{ app.name | escape }}</h3>
-                    <p>{{ app.description | escape }}</p>
-                    <ul class="tag-list" aria-label="{{ app.name | escape }} features">
-                        {% for feature in app.features %}<li class="tag">{{ feature | escape }}</li>{% endfor %}
+                    <h3 id="{{ project.id }}-title">{{ project.name | escape }}</h3>
+                    <p>{{ project.description | escape }}</p>
+                    <ul class="tag-list" aria-label="{{ project.name | escape }} features">
+                        {% for feature in project.features %}<li class="tag">{{ feature | escape }}</li>{% endfor %}
                     </ul>
-                    {% if app.store %}
-                    <a class="store-badge-link" href="{{ app.store }}" target="_blank" rel="noopener noreferrer"
-                       aria-label="Download {{ app.name | escape }} on the App Store (opens in a new tab)">
+                    {% if project.store %}
+                    <a class="store-badge-link" href="{{ project.store }}" target="_blank" rel="noopener noreferrer"
+                       aria-label="Download {{ project.name | escape }} on the App Store (opens in a new tab)">
                         <img class="store-badge" src="{{ '/code/images/download.png' | relative_url }}"
                              alt="Download on the App Store" width="688" height="208" loading="lazy" decoding="async">
                     </a>
-                    {% elsif app.status %}
-                    <span class="store-badge-availability">{{ app.status | escape }}</span>
-                    {% elsif app.repository %}
-                    <a class="store-badge-availability" href="{{ app.repository | escape }}" target="_blank" rel="noopener noreferrer"
-                       aria-label="Project Files for {{ app.name | escape }} on GitHub (opens in a new tab)">Project Files</a>
+                    {% elsif project.status %}
+                    <span class="cta--dark project-badge">{{ project.status | escape }}</span>
+                    {% elsif project.repository %}
+                    {% include project-files.html %}
                     {% endif %}
                 </div>
             </article>
@@ -93,7 +91,7 @@ description: Explore Jacob Berko’s iOS apps, Filely for macOS, autonomous robo
         <div class="section-header reveal">
             <p class="section-kicker">02 / PROJECT ARCHIVE</p>
             <h2 id="project-archive-title">Experiments &amp; systems</h2>
-            <p class="section-summary">Tools for everyday work, a robot that plans its route, and studies of how people and AI make decisions.</p>
+            <p class="section-summary">Desktop tools, robotics, machine learning, crowdsourcing studies, and games.</p>
         </div>
 
         <div class="project-grid">
@@ -136,223 +134,16 @@ description: Explore Jacob Berko’s iOS apps, Filely for macOS, autonomous robo
                         {% for detail in project.details %}<li>{{ detail | escape }}</li>{% endfor %}
                     </ul>
                     <h3 id="{{ project.id }}-title">{{ project.name | escape }}</h3>
-                    <p>{{ project.description | escape }}</p>
+                    <p>{{ project.description | escape | newline_to_br }}</p>
                     <ul class="tag-list" aria-label="{{ project.name | escape }} technologies">
                         {% for tag in project.tags %}<li class="tag">{{ tag | escape }}</li>{% endfor %}
                     </ul>
                     {% if project.repository %}
-                    {% assign link_label = project.repository_label | default: 'View repository' %}
-                    <a class="cta cta--dark project-card__link" href="{{ project.repository | escape }}"
-                       aria-label="{{ link_label | escape }} for {{ project.name | escape }} (opens in a new tab)"
-                       target="_blank" rel="noopener noreferrer">{{ link_label | escape }} <span aria-hidden="true">↗</span></a>
+                    {% include project-files.html %}
                     {% endif %}
                 </div>
             </article>
             {% endfor %}
         </div>
-
-        <details class="earlier-projects">
-            <summary data-cursor="TOGGLE">Earlier projects <span class="system-code">{{ earlier_count }}</span></summary>
-            <div class="project-grid">
-                <article class="project-card tilt-card reveal">
-                    <div class="project-media project-media--site-preview">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>portfolio_2026.jpg</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <img
-                                src="{{ '/code/images/site-preview.jpg' | relative_url }}"
-                                alt="Jake Berko portfolio homepage with bold retro-futurist typography and a technical window interface"
-                                width="1600"
-                                height="1000"
-                                loading="lazy"
-                                decoding="async">
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="Personal website project details">
-                            <li><time datetime="2024">2024</time></li>
-                            <li>HTML</li>
-                            <li>GitHub Pages</li>
-                        </ul>
-                        <h3>This Website</h3>
-                        <p>
-                            Developed this website from the ground up and hosted it on GitHub Pages. The project
-                            included building the interface with HTML, CSS, and JavaScript, managing version control
-                            with Git, and applying web design principles to create an effective and visually appealing site.
-                        </p>
-                        <ul class="tag-list" aria-label="Personal website technologies">
-                            <li class="tag">HTML</li>
-                            <li class="tag">Git</li>
-                            <li class="tag">GitHub Pages</li>
-                        </ul>
-                        <a
-                            class="cta cta--dark project-card__link"
-                            href="https://github.com/jacobberko/jacobberko.github.io"
-                            target="_blank"
-                            rel="noopener noreferrer">Website files <span aria-hidden="true">↗</span></a>
-                    </div>
-                </article>
-
-                <article class="project-card tilt-card reveal">
-                    <div class="project-media">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>game_of_life.exe</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <img
-                                src="{{ '/code/images/gameboard.png' | relative_url }}"
-                                alt="Cornell-themed Game of Life terminal game board"
-                                width="2702"
-                                height="1380"
-                                loading="lazy"
-                                decoding="async">
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="Game of Life project details">
-                            <li><time datetime="2024">2024</time></li>
-                            <li>OCaml</li>
-                            <li>Terminal game</li>
-                        </ul>
-                        <h3>The Game of Life</h3>
-                        <p>
-                            The Game of Life is a project coded in the functional programming language OCaml. The game
-                            occurs in the terminal, can be played with one player or two, and is themed around Cornell
-                            and Cornell-based experiences.
-                        </p>
-                        <ul class="tag-list" aria-label="Game of Life technologies">
-                            <li class="tag">OCaml</li>
-                            <li class="tag">Functional programming</li>
-                            <li class="tag">Game design</li>
-                        </ul>
-                        <a
-                            class="cta cta--dark project-card__link"
-                            href="https://github.com/jacobberko/GameOfLife"
-                            target="_blank"
-                            rel="noopener noreferrer">Project link <span aria-hidden="true">↗</span></a>
-                    </div>
-                </article>
-
-                <article class="project-card tilt-card reveal">
-                    <div class="project-media project-media--term">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>little_language_model.ml</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <img
-                                src="{{ '/code/images/chatW.png' | relative_url }}"
-                                alt="Little Language Model text generation interface"
-                                width="930"
-                                height="328"
-                                loading="lazy"
-                                decoding="async">
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="Little Language Model project details">
-                            <li><time datetime="2023">2023</time></li>
-                            <li>OCaml</li>
-                            <li>NLP</li>
-                        </ul>
-                        <h3>Text Generator “Little Language Model”</h3>
-                        <p>
-                            An interactive language model application developed in OCaml. Trained on a given text
-                            corpus, it generates word sequences using n-gram analysis—a technique commonly used in
-                            natural language processing. Given a starting sequence of words, the application predicts
-                            and outputs a continuation that mimics the style and content of the training corpus.
-                        </p>
-                        <ul class="tag-list" aria-label="Little Language Model technologies">
-                            <li class="tag">OCaml</li>
-                            <li class="tag">N-grams</li>
-                            <li class="tag">Natural language processing</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="project-card tilt-card reveal">
-                    <div class="project-media">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>london_sewer_system.java</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <img
-                                src="{{ '/code/images/maze.png' | relative_url }}"
-                                alt="Maze algorithm visualized in the London Sewer System"
-                                width="2002"
-                                height="626"
-                                loading="lazy"
-                                decoding="async">
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="Maze algorithm project details">
-                            <li><time datetime="2023">2023</time></li>
-                            <li>Java</li>
-                            <li>Graph algorithms</li>
-                        </ul>
-                        <h3>Maze Algorithm</h3>
-                        <p>
-                            Developed and implemented graph algorithms and concurrency techniques within a complex
-                            codebase. The primary task simulates navigation through the London Sewer System, represented
-                            as a graph. The objective shifts to collecting as much treasure as possible while escaping
-                            the maze within a limited number of steps.
-                        </p>
-                        <p>
-                            The project emphasizes data structures such as heaps to optimize graph search algorithms,
-                            synchronization of concurrent code for efficient execution, and the practical application
-                            of theoretical concepts in a real-world scenario.
-                        </p>
-                        <ul class="tag-list" aria-label="Maze algorithm technologies">
-                            <li class="tag">Java</li>
-                            <li class="tag">Graphs</li>
-                            <li class="tag">Concurrency</li>
-                            <li class="tag">Heaps</li>
-                        </ul>
-                    </div>
-                </article>
-
-                <article class="project-card tilt-card reveal">
-                    <div class="project-media">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>asteroid_shooter.py</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <img
-                                src="{{ '/code/images/planetoids.png' | relative_url }}"
-                                alt="Asteroid Shooter arcade game in progress"
-                                width="1284"
-                                height="806"
-                                loading="lazy"
-                                decoding="async">
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="Asteroid Shooter project details">
-                            <li><time datetime="2022">2022</time></li>
-                            <li>Python</li>
-                            <li>Arcade game</li>
-                        </ul>
-                        <h3>Asteroid Shooter</h3>
-                        <p>
-                            This project involved developing a unique version of the classic arcade game Asteroids. It
-                            began with the basic functionality of a single wave mirroring the classic gameplay, then
-                            added enhanced graphics, sound effects, and advanced gameplay elements inspired by iconic
-                            shooting games such as Galaxian and Galaga.
-                        </p>
-                        <ul class="tag-list" aria-label="Asteroid Shooter technologies">
-                            <li class="tag">Python</li>
-                            <li class="tag">Game development</li>
-                            <li class="tag">Sound design</li>
-                        </ul>
-                    </div>
-                </article>
-            </div>
-        </details>
     </section>
 </div>

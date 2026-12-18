@@ -380,7 +380,8 @@ kbd {
 .window-content .tag-list { margin-top: 1.4rem; }
 .window-content .cta { margin-top: 1.5rem; }
 
-.cta {
+.cta,
+.project-badge {
   position: relative;
   display: inline-flex;
   min-height: 3.35rem;
@@ -2043,10 +2044,6 @@ body.is-leaving .page-transition i {
   object-fit: contain;
 }
 
-.project-media--site-preview img {
-  object-position: center top;
-}
-
 // Keep each pair of experiment windows aligned without cropping charts or posters.
 .project-media--experiment {
   min-height: 0;
@@ -2201,64 +2198,6 @@ body.is-leaving .page-transition i {
   letter-spacing: -0.035em;
 }
 
-.earlier-projects { margin-top: clamp(2.5rem, 5vw, 5rem); }
-
-.earlier-projects summary {
-  display: flex;
-  min-height: 4.5rem;
-  align-items: center;
-  gap: 0.6em;
-  padding-block: 0.65em;
-  border-block: 1px solid rgba(var(--paper-rgb), 0.6);
-  font: 800 clamp(1.5rem, 3.4vw, 3.5rem)/1 var(--font-display);
-  letter-spacing: -0.06em;
-  list-style: none;
-  cursor: pointer;
-}
-
-.earlier-projects summary::-webkit-details-marker { display: none; }
-
-.earlier-projects summary .system-code {
-  padding: 0.22em 0.7em;
-  border: 1px solid;
-  border-radius: 2rem;
-  color: inherit;
-}
-
-.earlier-projects summary::after {
-  content: "+";
-  margin-left: auto;
-  color: var(--acid);
-  font: 500 1em/1 var(--font-mono);
-}
-
-.earlier-projects summary:focus-visible { outline: 2px solid var(--acid); }
-.earlier-projects summary:hover { color: var(--acid); }
-.earlier-projects[open] summary::after { content: "−"; }
-.earlier-projects .project-grid { margin-top: clamp(1.5rem, 4vw, 4rem); }
-
-/* A terminal transcript whose lines run edge to edge (Little Language Model). Where its box is
-   narrower than the screenshot's own proportions (phones, tablets, narrow windows), cover cut
-   every line off at both ends, so there it gets the poster treatment above. Wide desktops,
-   and the 12.9" iPad in landscape (1366px), where the box already shows the whole
-   screenshot, still show it full-bleed. */
-@media (max-width: 1080px), (max-width: 1365px) and (hover: none) and (pointer: coarse) {
-  .project-media--term img {
-    padding: 0.75rem;
-    background: var(--matte);
-    object-fit: contain;
-  }
-}
-
-.project-media > .window > img {
-  min-height: 0;
-  flex: 1;
-}
-
-.project-card:hover .project-media:not(.project-media--phones):not(.project-media--experiment) img {
-  transform: scale(1.035);
-}
-
 body[data-page="code"] .display-title--solid .display-title__line {
   color: var(--ink);
   -webkit-text-stroke: 0;
@@ -2291,17 +2230,23 @@ body[data-page="code"] .project-body h3 {
 }
 
 body[data-page="code"] .project-card .cta--dark {
-  border-color: var(--paper);
-  color: var(--ink);
-  background: var(--paper);
+  border-color: var(--band-text, var(--paper));
+  color: var(--band-ink, var(--ink));
+  background: var(--band-text, var(--paper));
 }
 
-body[data-page="code"] .project-card .cta--dark:hover {
+// The same light pill needs a visible edge on the light app cards.
+body[data-page="code"] .project-card--featured .cta--dark {
+  border-color: var(--ink);
+}
+
+body[data-page="code"] .project-card a.cta--dark:hover {
   border-color: var(--acid);
   background: var(--acid);
 }
 
-body[data-page="code"] .project-grid:not(.project-grid--featured) .project-card__link {
+body[data-page="code"] .project-card__link,
+body[data-page="code"] .project-badge {
   width: fit-content;
   max-width: 100%;
   flex: 0 0 auto;
@@ -2454,12 +2399,8 @@ ul.project-meta {
   list-style: none;
 }
 
-.store-badge-link,
-.store-badge-availability {
-  margin-top: 1rem;
-}
-
 .store-badge-link {
+  margin-top: 1rem;
   display: block;
   width: fit-content;
 }
@@ -2468,24 +2409,6 @@ ul.project-meta {
   width: auto;
   height: 2.8rem;
   border-radius: 0.38rem;
-}
-
-.store-badge-availability {
-  display: inline-flex;
-  width: 9.26154rem;
-  height: 2.8rem;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--ink);
-  border-radius: 0.55rem;
-  color: var(--ink);
-  background: var(--surface-bright);
-  font: 750 0.67rem/1 var(--font-mono);
-  letter-spacing: 0.045em;
-  text-align: center;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 .project-list {
@@ -4397,14 +4320,6 @@ body.game-mode::before {
   .section-heading > p:last-child { grid-column: 1; grid-row: auto; }
   .project-grid { grid-template-columns: 1fr; }
   .project-card--featured { grid-column: span 1; }
-  // The Gerrit card's button (a plain .cta) gets the same size and gap as the other archive
-  // cards' links instead of a full-width button flush on its tags.
-  body[data-page="code"] .project-grid:not(.project-grid--featured) .project-body > .cta {
-    width: fit-content;
-    max-width: 100%;
-    margin-top: 1.5rem;
-    padding: 0.8rem 1rem;
-  }
   .project-row { grid-template-columns: 3rem 1fr; }
   .project-row .project-stack { grid-column: 2; }
   .project-row p { grid-column: 2; }
