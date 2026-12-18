@@ -2088,12 +2088,6 @@ body[data-page="code"] .page-hero {
   padding-block: clamp(2rem, 5vw, 5rem);
 }
 
-body[data-page="code"] .hero-copy a {
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 0.14em;
-}
-
 body[data-page="code"] .project-card,
 body[data-page="code"] .project-body {
   color: var(--paper);
@@ -2260,7 +2254,7 @@ body[data-page="code"] .project-media--phones .project-phone-grid img {
 }
 
 .project-body .cta,
-.project-body > a:not(.project-title-link) {
+.project-body > a:not(.project-title-link):not(.store-badge-link) {
   margin-top: auto;
   padding-top: 0.9rem;
 }
@@ -2280,11 +2274,14 @@ ul.project-meta {
   list-style: none;
 }
 
+.store-badge-link,
+.store-badge-availability {
+  margin-top: 1rem;
+}
+
 .store-badge-link {
   display: block;
   width: fit-content;
-  margin-top: auto;
-  padding-top: 1.4rem;
 }
 
 .store-badge {
@@ -2300,7 +2297,6 @@ ul.project-meta {
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  margin-top: auto;
   border: 1px solid var(--ink);
   border-radius: 0.55rem;
   color: var(--ink);
@@ -4135,10 +4131,6 @@ body.game-mode::before {
 
   .footer-meta { grid-template-columns: 1fr 1fr; }
   .footer-links { grid-column: 1 / -1; }
-
-  // One column: the body has no spare height, so the pill's margin-top: auto resolved to 0
-  // and it sat flush on the tags. Same gap the App Store badges get from their padding.
-  .project-body > .store-badge-availability { margin-top: 0.9rem; }
 }
 
 @media (max-width: 620px) {
