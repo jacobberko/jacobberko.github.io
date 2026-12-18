@@ -1,0 +1,18 @@
+<!-- Sample queries and top matches from Filely's public retrieval demo. -->
+<div class="filely-demo" role="group" aria-label="Filely sample results. Choose the requested file format.">
+    <div class="filely-demo__panel">
+        <span class="system-code">Sample email</span>
+        <input class="visually-hidden" type="radio" name="filely-format" id="filely-pdf" checked>
+        <label for="filely-pdf" data-cursor="TRY">PDF</label>
+        <input class="visually-hidden" type="radio" name="filely-format" id="filely-word">
+        <label for="filely-word" data-cursor="TRY">Word</label>
+        <p>Please attach the <mark class="is-pdf">PDF</mark><mark class="is-word">editable Word</mark> version of my software engineering resume.</p>
+        <div class="filely-demo__match" aria-live="polite" aria-atomic="true">
+            <img src="{{ '/code/images/filely-icon.png' | relative_url }}" alt="" width="256" height="256" loading="lazy">
+            <div>
+                <span class="system-code">Filely / Top match</span>
+                <strong>Maya Chen Resume<span class="is-pdf">.pdf</span><span class="is-word">.docx</span></strong>
+            </div>
+        </div>
+    </div>
+</div>

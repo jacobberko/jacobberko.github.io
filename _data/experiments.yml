@@ -1,0 +1,100 @@
+- id: filely
+  name: Filely
+  year: 2026
+  details: [Swift, macOS]
+  window: filely.app / demo
+  description: >-
+    I built Filely to find the right attachment from the email I just wrote.
+    When I click the paperclip in Gmail, it searches folders on my Mac and
+    suggests up to three files beside Chrome’s file picker. I can preview each
+    match before choosing what to attach.
+  tags: [SwiftUI, Python, Local search]
+  repository: https://github.com/jacobberko/Filely
+
+- id: robot-navigation
+  name: Autonomous Robot Navigation
+  year: 2026
+  details: [Python, Robotics]
+  window: route_planner.foxglove
+  image: robot-routes.png
+  width: 819
+  height: 855
+  alt: Foxglove planner comparison. A* follows blue curves and RRT connects straight green segments between the same two points.
+  description: >-
+    Our team programmed a robot car to complete a timed rescue in a mock hospital.
+    We combined localization, path planning, and steering control. In our planner
+    tests, RRT connected points with straight lines. A* used Dubins curves to
+    account for the car’s heading and turning radius.
+  tags: [ROS, Particle filter, A*, RRT]
+  repository: https://github.com/SakshamDiwan/cs5750-optimus
+  repository_label: Private repository
+
+- id: dora
+  name: DoRA Reimplementation
+  year: 2026
+  details: [Python, Deep learning]
+  window: dora_poster.pdf
+  image: dora-poster.jpg
+  width: 1800
+  height: 1200
+  alt: DoRA research poster with method diagrams and accuracy results for eight reasoning benchmarks.
+  description: >-
+    A from-scratch reimplementation of DoRA (Weight-Decomposed Low-Rank Adaptation), which
+    splits a frozen pretrained weight into a trainable magnitude and a direction updated
+    through a LoRA-style low-rank branch. Built on a Phi-2 backbone rather than the paper’s
+    LLaMA-7B and evaluated across eight commonsense reasoning benchmarks, it reached 80.3%
+    average accuracy while training the fewest parameters of any setup we compared against.
+  tags: [PyTorch, Phi-2, PEFT, LoRA]
+  repository: https://github.com/CS4782-DoRA-Reimplementation/DoRA-Reimplementation
+
+- id: gerrit
+  name: Gerrit Read Status Tracking
+  year: 2026
+  details: [Java, TypeScript]
+  window: read_status_tracker.ui
+  image: gerrit-read-status.jpg
+  width: 1600
+  height: 792
+  alt: Gerrit review with per-file checkboxes and a dashboard showing file and line coverage.
+  description: >-
+    A client-facing team project built on top of Gerrit, the open-source code review
+    platform. Reviewers can mark individual files—or specific line ranges inside a diff—as
+    read, and a Read Progress Dashboard rolls that up into file and line coverage so a long
+    review can be picked up exactly where it was left off. Backed by a custom
+    read-status-tracker plugin with REST endpoints and a Bazel/JUnit test suite.
+  tags: [Java, TypeScript, Bazel, Gerrit]
+  repository: https://github.coecis.cornell.edu/km2285/gerrit-enhancement
+  repository_label: Cornell GitHub
+
+- id: sarcasm
+  name: Human vs. AI Sarcasm Detection
+  year: 2026
+  details: [Python, Crowdsourcing]
+  window: sarcasm_accuracy.svg
+  image: sarcasm-accuracy.svg
+  width: 900
+  height: 600
+  alt: With context, human accuracy rose from 81.6% to 96.8% and the language model’s accuracy rose from 86% to 100%.
+  description: >-
+    Can you tell when someone is being sarcastic from a single sentence?
+    Our team wrote 50 statements and tested each with and without context.
+    We compared 500 judgments from 25 people with a language model’s answers.
+    All seven of the model’s mistakes came from sarcastic statements shown without context.
+  tags: [Qualtrics, Prolific, LLM evaluation]
+
+- id: wikipedia
+  name: Wikipedia Moderation Analysis
+  year: 2026
+  details: [Python, Data analysis]
+  window: wikipedia_reverts.svg
+  image: wikipedia-reverts.svg
+  width: 900
+  height: 600
+  alt: English Wikipedia in July 2026. Median time to revert peaked at 186 minutes for edits made between 07:00 and 08:00 UTC.
+  description: >-
+    How quickly do Wikipedia editors undo changes during quiet hours? Our team
+    used Python to process 6.17 million English Wikipedia records. We excluded
+    bot edits and timed 203,199 reversals. The median wait was 133
+    minutes during the six quietest hours of the day and 46.3 minutes during
+    the six busiest.
+  tags: [MediaWiki, Data streaming, Bootstrapping]

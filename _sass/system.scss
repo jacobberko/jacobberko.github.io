@@ -2047,16 +2047,195 @@ body.is-leaving .page-transition i {
   object-position: center top;
 }
 
-/* Posters and UI screenshots need to stay legible, so contain rather than crop. */
-.project-media--doc {
-  min-height: 20rem;
+// Keep each pair of experiment windows aligned without cropping charts or posters.
+.project-media--experiment {
+  min-height: 0;
+  container-type: inline-size;
 }
 
-.project-media--doc img {
-  padding: 0.75rem;
+.project-visual,
+.filely-demo {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 3 / 2;
   background: var(--matte);
+}
+
+.project-visual {
+  position: relative;
+  grid-template-rows: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.project-visual img {
+  min-height: 0;
   object-fit: contain;
 }
+
+.project-visual:focus-visible {
+  outline: 0.25rem solid var(--violet);
+  outline-offset: -0.25rem;
+}
+
+#robot-navigation .project-visual {
+  grid-template-columns: 64% 36%;
+  background: #111528;
+}
+
+.route-key {
+  display: grid;
+  align-content: space-evenly;
+  padding-inline: 15%;
+  color: #f7f5ee;
+  font: 800 1.25rem/1 var(--font-display);
+  font-size: 6.4cqw;
+  letter-spacing: -0.05em;
+}
+
+.route-key svg {
+  width: 60%;
+  margin-bottom: 0.3em;
+  fill: none;
+  stroke: #b4c6ed;
+  stroke-width: 6;
+}
+
+.route-key span + span svg { stroke: #00fa53; }
+
+.route-key small {
+  display: block;
+  margin-top: 0.35em;
+  font: 500 0.55em/1.2 var(--font-body);
+  letter-spacing: -0.02em;
+}
+
+.filely-demo {
+  place-items: center;
+  padding: 5%;
+  color: #11110f;
+  background: radial-gradient(circle, #433b8826 1px, transparent 1.5px) #c5baff;
+  background-size: 0.8rem 0.8rem;
+  font-size: 1rem;
+  font-size: clamp(0.9rem, 4.3cqw, 2rem);
+}
+
+.filely-demo__panel {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.45em 0.22em;
+  padding: 4.5%;
+  border: 1px solid;
+  border-radius: 0.65em;
+  background: #f7f5ee;
+  box-shadow: 0.25em 0.25em #11110f;
+}
+
+.filely-demo .system-code {
+  max-width: none;
+  color: #5c5b53;
+  font-size: 0.69em;
+  text-align: left;
+}
+
+.filely-demo label {
+  display: grid;
+  min-width: 3.85em;
+  min-height: 2.75rem;
+  padding: 0.36em 0.6em;
+  place-items: center;
+  border: 1px solid;
+  border-radius: 2em;
+  font: 700 0.8em var(--font-mono);
+  cursor: pointer;
+}
+
+.filely-demo :checked + label {
+  border-color: #11110f;
+  color: #f7f5ee;
+  background: #11110f;
+}
+
+.filely-demo :focus-visible + label {
+  outline: 3px solid #7357ff;
+  outline-offset: 1px;
+}
+
+.filely-demo p {
+  grid-column: 1 / -1;
+  min-height: 3.66em;
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+}
+
+.filely-demo mark {
+  color: inherit;
+  background: #d9ff43;
+}
+
+#filely-pdf:checked ~ * .is-word,
+#filely-word:checked ~ * .is-pdf { display: none; }
+
+.filely-demo__match {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 0.55em;
+  align-items: center;
+  padding-top: 0.55em;
+  border-top: 1px solid;
+  line-height: 1.12;
+}
+
+.filely-demo__match img {
+  width: 2.5em;
+  height: 2.5em;
+}
+
+.filely-demo__match strong {
+  display: block;
+  font-size: 0.92em;
+  letter-spacing: -0.035em;
+}
+
+.earlier-projects { margin-top: clamp(2.5rem, 5vw, 5rem); }
+
+.earlier-projects summary {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  gap: 0.6em;
+  padding-block: 0.65em;
+  border-block: 1px solid rgba(var(--paper-rgb), 0.6);
+  font: 800 clamp(1.5rem, 3.4vw, 3.5rem)/1 var(--font-display);
+  letter-spacing: -0.06em;
+  list-style: none;
+  cursor: pointer;
+}
+
+.earlier-projects summary::-webkit-details-marker { display: none; }
+
+.earlier-projects summary .system-code {
+  padding: 0.22em 0.7em;
+  border: 1px solid;
+  border-radius: 2rem;
+  color: inherit;
+}
+
+.earlier-projects summary::after {
+  content: "+";
+  margin-left: auto;
+  color: var(--acid);
+  font: 500 1em/1 var(--font-mono);
+}
+
+.earlier-projects summary:focus-visible { outline: 2px solid var(--acid); }
+.earlier-projects summary:hover { color: var(--acid); }
+.earlier-projects[open] summary::after { content: "−"; }
+.earlier-projects .project-grid { margin-top: clamp(1.5rem, 4vw, 4rem); }
 
 /* A terminal transcript whose lines run edge to edge (Little Language Model). Where its box is
    narrower than the screenshot's own proportions (phones, tablets, narrow windows), cover cut
@@ -2076,7 +2255,7 @@ body.is-leaving .page-transition i {
   flex: 1;
 }
 
-.project-card:hover .project-media:not(.project-media--phones) img {
+.project-card:hover .project-media:not(.project-media--phones):not(.project-media--experiment) img {
   transform: scale(1.035);
 }
 
@@ -3457,6 +3636,11 @@ html:not(.js) .album-art__badge { display: none; }
   min-height: 0;
   object-fit: contain;
   transition: opacity 220ms ease, filter 300ms ease;
+}
+
+// The arrows sit beside the image above the mobile breakpoint.
+@media (min-width: 621px) {
+  body[data-page="code"] .lightbox figure img { padding-inline: 3.5rem; }
 }
 
 .lightbox.is-loading figure img {

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Median time to revert an edit on English Wikipedia</title>
+  <desc id="desc">July 2026. Each bar groups reverted edits by the UTC hour they were made. Median delay peaked at 185.6 minutes at 07 UTC. Across the six quietest hours the median was 133 minutes. Across the six busiest it was 46.3 minutes.</desc>
+  <style>
+    text { font: 700 29px Menlo, Consolas, monospace; fill: #11110f }
+    .title { font: 700 47px Helvetica, Arial, sans-serif; letter-spacing: -1.8px }
+    .result { font: 700 44px Helvetica, Arial, sans-serif; letter-spacing: -1.5px }
+  </style>
+  <path fill="#f7f5ee" d="M0 0H900V600H0Z"/>
+  <text class="title" x="42" y="68">Median time to revert (min)</text>
+  <text x="854" y="65" text-anchor="end">JUL 2026</text>
+  <g stroke="#c6c5be" stroke-width="2" stroke-dasharray="5 6">
+    <path d="M110 112H859M110 184.5H859M110 257H859M110 329.5H859"/>
+  </g>
+  <g text-anchor="end">
+    <text x="96" y="123">200</text>
+    <text x="96" y="195">150</text>
+    <text x="96" y="268">100</text>
+    <text x="96" y="340">50</text>
+    <text x="96" y="411">0</text>
+  </g>
+  <!-- Minutes by hour of the original non-bot edit. Baseline 402, scale 1.45 px/min. -->
+  <g stroke="#11110f" stroke-width="2">
+    <rect x="116" y="294.3" width="23" height="107.7" fill="#bcbcb5"><title>00 UTC · 74.3 min</title></rect>
+    <rect x="147" y="338.6" width="23" height="63.4" fill="#bcbcb5"><title>01 UTC · 43.7 min</title></rect>
+    <rect x="178" y="321.2" width="23" height="80.8" fill="#bcbcb5"><title>02 UTC · 55.8 min</title></rect>
+    <rect x="209" y="297.9" width="23" height="104.1" fill="#bcbcb5"><title>03 UTC · 71.8 min</title></rect>
+    <rect x="240" y="273" width="23" height="129" fill="#bcbcb5"><title>04 UTC · 89.0 min</title></rect>
+    <rect x="271" y="244.4" width="23" height="157.6" fill="#bcbcb5"><title>05 UTC · 108.7 min</title></rect>
+    <rect x="302" y="202.3" width="23" height="199.7" fill="#896aff"><title>06 UTC · 137.7 min</title></rect>
+    <rect x="333" y="132.9" width="23" height="269.1" fill="#896aff"><title>07 UTC · 185.6 min</title></rect>
+    <rect x="364" y="171" width="23" height="231" fill="#896aff"><title>08 UTC · 159.3 min</title></rect>
+    <rect x="395" y="221.9" width="23" height="180.1" fill="#896aff"><title>09 UTC · 124.2 min</title></rect>
+    <rect x="426" y="220.3" width="23" height="181.7" fill="#896aff"><title>10 UTC · 125.3 min</title></rect>
+    <rect x="457" y="263.8" width="23" height="138.2" fill="#896aff"><title>11 UTC · 95.3 min</title></rect>
+    <rect x="488" y="291.2" width="23" height="110.8" fill="#bcbcb5"><title>12 UTC · 76.4 min</title></rect>
+    <rect x="519" y="300.9" width="23" height="101.1" fill="#bcbcb5"><title>13 UTC · 69.7 min</title></rect>
+    <rect x="550" y="308.6" width="23" height="93.4" fill="#bcbcb5"><title>14 UTC · 64.4 min</title></rect>
+    <rect x="581" y="316.6" width="23" height="85.4" fill="#bcbcb5"><title>15 UTC · 58.9 min</title></rect>
+    <rect x="612" y="343.3" width="23" height="58.7" fill="#ff774a"><title>16 UTC · 40.5 min</title></rect>
+    <rect x="643" y="309.7" width="23" height="92.3" fill="#ff774a"><title>17 UTC · 63.6 min</title></rect>
+    <rect x="674" y="336.1" width="23" height="65.9" fill="#ff774a"><title>18 UTC · 45.4 min</title></rect>
+    <rect x="705" y="343.2" width="23" height="58.8" fill="#ff774a"><title>19 UTC · 40.6 min</title></rect>
+    <rect x="736" y="343.2" width="23" height="58.8" fill="#ff774a"><title>20 UTC · 40.6 min</title></rect>
+    <rect x="767" y="322.2" width="23" height="79.8" fill="#ff774a"><title>21 UTC · 55.1 min</title></rect>
+    <rect x="798" y="311.9" width="23" height="90.1" fill="#bcbcb5"><title>22 UTC · 62.2 min</title></rect>
+    <rect x="829" y="304.5" width="23" height="97.5" fill="#bcbcb5"><title>23 UTC · 67.2 min</title></rect>
+    <path d="M110 402H859"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="69" y="448">UTC</text>
+    <text x="127.5" y="448">00</text>
+    <text x="251.5" y="448">04</text>
+    <text x="375.5" y="448">08</text>
+    <text x="499.5" y="448">12</text>
+    <text x="623.5" y="448">16</text>
+    <text x="747.5" y="448">20</text>
+    <text x="840.5" y="448">23</text>
+  </g>
+  <path stroke="#11110f" stroke-width="2" d="M0 477H900M450 477V600"/>
+  <g stroke="#11110f" stroke-width="3">
+    <rect x="42" y="504" width="27" height="27" fill="#896aff"/>
+    <rect x="491" y="504" width="27" height="27" fill="#ff774a"/>
+  </g>
+  <text x="91" y="528">6 QUIETEST HOURS</text>
+  <text class="result" x="90" y="578">133 min</text>
+  <text x="540" y="528">6 BUSIEST HOURS</text>
+  <text class="result" x="539" y="578">46.3 min</text>
+</svg>

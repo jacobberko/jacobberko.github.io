@@ -2,9 +2,11 @@
 layout: default
 title: Coding Projects — Jacob Berko
 section: code
-description: Explore PACE, LIFT, The Move, and Satisfy, plus Jacob Berko’s work in machine learning, algorithms, and games.
+description: Explore Jacob Berko’s iOS apps, Filely for macOS, autonomous robot navigation, machine learning, and crowdsourcing studies.
 ---
 
+{% assign experiment_count = site.data.experiments | size %}
+{% assign earlier_count = 5 %}
 <div class="page-shell" data-page="code">
     <header class="page-hero reveal" aria-labelledby="coding-projects-title">
         <p class="eyebrow">BERKO//OS&nbsp;&nbsp;·&nbsp;&nbsp;CODE ARCHIVE</p>
@@ -13,13 +15,13 @@ description: Explore PACE, LIFT, The Move, and Satisfy, plus Jacob Berko’s wor
             <span class="display-title__line">projects.</span>
         </h1>
         <p class="hero-copy">
-            A collection of my mobile apps, games, web projects, and experiments with algorithms
-            and functional programming from 2022 to 2026.
+            A collection of my apps, games, and web projects, alongside my work in robotics,
+            machine learning, and crowdsourcing from 2022 to 2026.
         </p>
 
         <div class="stat-strip" aria-label="Project archive at a glance">
             <div class="stat-item">
-                <strong>{{ site.data.apps | size | plus: 7 }}</strong>
+                <strong>{{ site.data.apps | size | plus: experiment_count | plus: earlier_count }}</strong>
                 <span>projects</span>
             </div>
             <div class="stat-item">
@@ -87,102 +89,71 @@ description: Explore PACE, LIFT, The Move, and Satisfy, plus Jacob Berko’s wor
         </div>
     </section>
 
-    <section class="section-block" aria-labelledby="project-archive-title">
-            <div class="section-header reveal">
-                <p class="section-kicker">02 / PROJECT ARCHIVE</p>
-                <h2 id="project-archive-title">Experiments &amp; systems</h2>
-                <p class="section-summary">Web development, functional programming, algorithms, and interactive games.</p>
-            </div>
+    <section class="section-block" id="experiments" aria-labelledby="project-archive-title">
+        <div class="section-header reveal">
+            <p class="section-kicker">02 / PROJECT ARCHIVE</p>
+            <h2 id="project-archive-title">Experiments &amp; systems</h2>
+            <p class="section-summary">Tools for everyday work, a robot that plans its route, and studies of how people and AI make decisions.</p>
+        </div>
 
+        <div class="project-grid">
+            {% for project in site.data.experiments %}
+            <article class="project-card tilt-card reveal" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
+                <div class="project-media project-media--experiment">
+                    <div class="window">
+                        <div class="window-bar">
+                            <span>{{ project.window | escape }}</span>
+                            <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
+                        </div>
+                        {% if project.id == "filely" %}
+                        {% include filely-demo.html %}
+                        {% else %}
+                        {% assign visual = '/code/images/' | append: project.image | relative_url %}
+                        <a class="project-visual" href="{{ visual }}" data-lightbox="experiments"
+                           data-cursor="VIEW" aria-haspopup="dialog">
+                            <span class="visually-hidden">Enlarge image. </span>
+                            <img src="{{ visual }}" alt="{{ project.alt | escape }}"
+                                 width="{{ project.width }}" height="{{ project.height }}" loading="lazy" decoding="async">
+                            {% if project.id == "robot-navigation" %}
+                            <span class="route-key" aria-hidden="true">
+                                <span>
+                                    <svg viewBox="0 0 120 42"><path d="M3 37C40 37 30 5 62 5S84 37 117 37"/></svg>
+                                    A*<small>Dubins curves</small>
+                                </span>
+                                <span>
+                                    <svg viewBox="0 0 120 42"><path d="M3 37 39 5 85 25 117 7"/></svg>
+                                    RRT<small>Straight lines</small>
+                                </span>
+                            </span>
+                            {% endif %}
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="project-body">
+                    <ul class="project-meta" aria-label="{{ project.name | escape }} project details">
+                        <li><time datetime="{{ project.year }}">{{ project.year }}</time></li>
+                        {% for detail in project.details %}<li>{{ detail | escape }}</li>{% endfor %}
+                    </ul>
+                    <h3 id="{{ project.id }}-title">{{ project.name | escape }}</h3>
+                    <p>{{ project.description | escape }}</p>
+                    <ul class="tag-list" aria-label="{{ project.name | escape }} technologies">
+                        {% for tag in project.tags %}<li class="tag">{{ tag | escape }}</li>{% endfor %}
+                    </ul>
+                    {% if project.repository %}
+                    {% assign link_label = project.repository_label | default: 'View repository' %}
+                    <a class="cta cta--dark project-card__link" href="{{ project.repository | escape }}"
+                       aria-label="{{ link_label | escape }} for {{ project.name | escape }} (opens in a new tab)"
+                       target="_blank" rel="noopener noreferrer">{{ link_label | escape }} <span aria-hidden="true">↗</span></a>
+                    {% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+
+        <details class="earlier-projects">
+            <summary data-cursor="TOGGLE">Earlier projects <span class="system-code">{{ earlier_count }}</span></summary>
             <div class="project-grid">
-                <article class="project-card tilt-card reveal">
-                    <div class="project-media project-media--doc">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>dora_poster.pdf</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <img
-                                src="{{ '/code/images/dora-poster.jpg' | relative_url }}"
-                                alt="Research poster titled Reimplementing DoRA: Weight-Decomposed Low-Rank Adaptation in a Scaled-Down Text Classification Setting, showing method diagrams and accuracy results"
-                                width="1800"
-                                height="1200"
-                                loading="lazy"
-                                decoding="async">
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="DoRA reimplementation project details">
-                            <li><time datetime="2026">2026</time></li>
-                            <li>Python</li>
-                            <li>Deep learning</li>
-                        </ul>
-                        <h3>DoRA Reimplementation</h3>
-                        <p>
-                            A from-scratch reimplementation of DoRA (Weight-Decomposed Low-Rank Adaptation), which
-                            splits a frozen pretrained weight into a trainable magnitude and a direction updated
-                            through a LoRA-style low-rank branch. Built on a Phi-2 backbone rather than the paper’s
-                            LLaMA-7B and evaluated across eight commonsense reasoning benchmarks, it reached 80.3%
-                            average accuracy while training the fewest parameters of any setup we compared against.
-                        </p>
-                        <ul class="tag-list" aria-label="DoRA reimplementation technologies">
-                            <li class="tag">PyTorch</li>
-                            <li class="tag">Phi-2</li>
-                            <li class="tag">PEFT</li>
-                            <li class="tag">LoRA</li>
-                        </ul>
-                        <a
-                            class="cta cta--dark project-card__link"
-                            href="https://github.com/CS4782-DoRA-Reimplementation/DoRA-Reimplementation"
-                            target="_blank"
-                            rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
-                    </div>
-                </article>
-
-                <article class="project-card tilt-card reveal">
-                    <div class="project-media project-media--doc">
-                        <div class="window">
-                            <div class="window-bar">
-                                <span>read_status_tracker.ui</span>
-                                <span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>
-                            </div>
-                            <img
-                                src="{{ '/code/images/gerrit-read-status.jpg' | relative_url }}"
-                                alt="Gerrit code review interface showing per-file read checkboxes and a Read Progress Dashboard with file and line coverage metrics"
-                                width="1600"
-                                height="792"
-                                loading="lazy"
-                                decoding="async">
-                        </div>
-                    </div>
-                    <div class="project-body">
-                        <ul class="project-meta" aria-label="Gerrit read status tracking project details">
-                            <li><time datetime="2026">2026</time></li>
-                            <li>Java</li>
-                            <li>TypeScript</li>
-                        </ul>
-                        <h3>Gerrit Read Status Tracking</h3>
-                        <p>
-                            A client-facing team project built on top of Gerrit, the open-source code review
-                            platform. Reviewers can mark individual files—or specific line ranges inside a diff—as
-                            read, and a Read Progress Dashboard rolls that up into file and line coverage so a long
-                            review can be picked up exactly where it was left off. Backed by a custom
-                            read-status-tracker plugin with REST endpoints and a Bazel/JUnit test suite.
-                        </p>
-                        <ul class="tag-list" aria-label="Gerrit read status tracking technologies">
-                            <li class="tag">Java</li>
-                            <li class="tag">TypeScript</li>
-                            <li class="tag">Bazel</li>
-                            <li class="tag">Gerrit</li>
-                        </ul>
-                        <a
-                            class="cta cta--dark"
-                            href="https://github.coecis.cornell.edu/km2285/gerrit-enhancement"
-                            target="_blank"
-                            rel="noopener noreferrer">View repository <span aria-hidden="true">↗</span></a>
-                    </div>
-                </article>
-
                 <article class="project-card tilt-card reveal">
                     <div class="project-media project-media--site-preview">
                         <div class="window">
@@ -259,7 +230,7 @@ description: Explore PACE, LIFT, The Move, and Satisfy, plus Jacob Berko’s wor
                         </ul>
                         <a
                             class="cta cta--dark project-card__link"
-                            href="https://github.com/jacobberko/GameOfLife.git"
+                            href="https://github.com/jacobberko/GameOfLife"
                             target="_blank"
                             rel="noopener noreferrer">Project link <span aria-hidden="true">↗</span></a>
                     </div>
@@ -382,5 +353,6 @@ description: Explore PACE, LIFT, The Move, and Satisfy, plus Jacob Berko’s wor
                     </div>
                 </article>
             </div>
+        </details>
     </section>
 </div>

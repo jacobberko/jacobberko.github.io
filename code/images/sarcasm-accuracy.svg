@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="600" viewBox="0 0 900 600" role="img" aria-labelledby="title desc">
+  <title id="title">Sarcasm detection accuracy</title>
+  <desc id="desc">Without and with context, people got 81.6 and 96.8 percent correct. The language model scored 86 and 100 percent.</desc>
+  <defs>
+    <pattern id="stripe" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="14" height="14" fill="#111528"/>
+      <path d="M0 0V14" stroke="#35e6df" stroke-width="6"/>
+    </pattern>
+  </defs>
+  <style>
+    text { font: 700 29px Menlo, Consolas, monospace; fill: #f7f5ee }
+    .title { font: 700 47px Helvetica, Arial, sans-serif; letter-spacing: -1.8px }
+    .value { font: 700 39px Helvetica, Arial, sans-serif; letter-spacing: -1px; text-anchor: end }
+  </style>
+  <path fill="#111528" d="M0 0H900V600H0Z"/>
+  <text class="title" x="42" y="68">Sarcasm detection accuracy</text>
+  <rect x="45" y="106" width="27" height="27" fill="url(#stripe)" stroke="#35e6df" stroke-width="2"/>
+  <text x="92" y="130">Without context</text>
+  <rect x="459" y="106" width="27" height="27" fill="#d9ff43"/>
+  <text x="507" y="130">With context</text>
+  <path stroke="#ffffff" stroke-opacity=".25" stroke-width="2" d="M0 169H900M0 378H900"/>
+  <text x="44" y="222">PEOPLE</text>
+  <text x="44" y="431">LANGUAGE MODEL</text>
+  <!-- Four identical tracks. 660 units = 100% correct. -->
+  <path fill="#30354a" d="M45 249h660v38H45ZM45 309h660v38H45ZM45 458h660v38H45ZM45 518h660v38H45Z"/>
+  <g fill="url(#stripe)" stroke="#35e6df" stroke-width="2">
+    <rect x="45" y="249" width="538.56" height="38"/>
+    <rect x="45" y="458" width="567.6" height="38"/>
+  </g>
+  <g fill="#d9ff43">
+    <rect x="45" y="309" width="638.88" height="38"/>
+    <rect x="45" y="518" width="660" height="38"/>
+  </g>
+  <g class="values">
+    <text class="value" x="854" y="282">81.6%</text>
+    <text class="value" x="854" y="342">96.8%</text>
+    <text class="value" x="854" y="491">86%</text>
+    <text class="value" x="854" y="551">100%</text>
+  </g>
+</svg>
