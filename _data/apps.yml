@@ -17,6 +17,9 @@
     - file: pace-splits.webp
       thumb: pace-splits-thumb.webp
       alt: Comparing a 5K finish time and mile splits with the race goal
+    - file: pace-courses.webp
+      thumb: pace-courses-thumb.webp
+      alt: Saved running courses in PACE with an option to import a GPX route
 
 - id: lift
   name: LIFT
@@ -37,6 +40,9 @@
     - file: lift-progress.webp
       thumb: lift-progress-thumb.webp
       alt: Chart of the heaviest chest press recorded in each workout
+    - file: lift-split.webp
+      thumb: lift-split-thumb.webp
+      alt: Setting up a four-day training split in LIFT
 
 - id: the_move
   name: The Move

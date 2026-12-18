@@ -2001,7 +2001,7 @@ body.is-leaving .page-transition i {
 }
 
 .project-card--featured .project-media {
-  min-height: 30rem;
+  min-height: 24rem;
   border-right: 1px solid var(--ink);
   border-bottom: 0;
 }
@@ -2186,9 +2186,9 @@ body[data-page="code"] .page-shell > .section-block {
   flex: 1 0 auto;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: clamp(0.55rem, 1.2vw, 1rem);
+  gap: clamp(0.4rem, 0.85vw, 0.85rem);
   align-items: center;
-  padding: clamp(1rem, 2.4vw, 2.4rem);
+  padding: clamp(0.6rem, 1.2vw, 1.2rem);
   background:
     radial-gradient(circle, rgba(var(--paper-rgb), 0.2) 1px, transparent 1.5px),
     var(--midnight);
@@ -2197,7 +2197,7 @@ body[data-page="code"] .page-shell > .section-block {
 
 .project-phone-grid a {
   display: block;
-  border-radius: clamp(0.7rem, 1.4vw, 1.35rem);
+  border-radius: clamp(0.45rem, 1vw, 1rem);
 }
 
 body[data-page="code"] .project-media--phones .project-phone-grid img {
@@ -4224,7 +4224,6 @@ body.game-mode::before {
   .project-row p { grid-column: 2; }
 
   .phone-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project-phone-grid { padding: 0.8rem; gap: 0.5rem; }
 
   .creative-title { font-size: 17vw; }
   .throttle-hero h1 { font-size: clamp(3.1rem, 16vw, 6rem); }
@@ -4290,7 +4289,6 @@ body.game-mode::before {
   .hero-lower { margin-top: 1.25rem; }
   .hero-actions { display: flex; margin-top: 1rem; }
   .hero-actions .cta { width: auto; }
-  .project-phone-grid { padding-inline: 8%; }
 }
 
 @media (max-width: 440px) {
