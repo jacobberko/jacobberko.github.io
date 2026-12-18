@@ -53,10 +53,12 @@ body {
   margin: 0;
   overflow-x: clip;
   color: var(--ink);
+  // Keep the paper visible between sections while themes.js changes the solid
+  // background color that WebKit can use behind its controls.
   background:
     linear-gradient(rgba(var(--ink-rgb), 0.025) 1px, transparent 1px),
     linear-gradient(90deg, rgba(var(--ink-rgb), 0.025) 1px, transparent 1px),
-    var(--bg);
+    linear-gradient(var(--bg), var(--bg)) var(--bg);
   background-size: 4rem 4rem;
   font-family: var(--font-body);
   font-size: unquote("clamp(1rem, calc(0.9rem + 0.2vw), 1.16rem)");
@@ -66,7 +68,7 @@ body {
 }
 
 body[data-page="startup"] {
-  background: #0b0c0b;
+  background: linear-gradient(#0b0c0b, #0b0c0b) #0b0c0b;
 }
 
 // Decorations that hang past the right edge (the spinning page-hero star, whose rotated

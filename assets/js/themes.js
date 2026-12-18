@@ -168,6 +168,64 @@
     ensureMeta("color-scheme").setAttribute("content", theme.scheme);
   }
 
+  // Safari on iPhone Duo fills the space under its controls from the page
+  // background. Track whole sections, so a card or a photo never sets the tint.
+  function followSectionColor() {
+    if (!window.matchMedia || !window.IntersectionObserver) return;
+    const touch = window.matchMedia("(any-pointer: coarse)");
+    const meta = ensureMeta("theme-color");
+    const sections = Array.from(doc.querySelectorAll(
+      ".story-chapter, [data-page='code'] > .section-block, .creative-band, #photo-grid, " +
+      ".throttle-page, .site-footer, .lightbox"
+    )).reverse(); // Later chapters slide over the previous pinned chapter.
+    const visible = new Set();
+    let observer;
+
+    function applyColor() {
+      const section = sections.find(function (node) { return visible.has(node); });
+      const color = section ? window.getComputedStyle(section).backgroundColor : THEMES[0].color;
+      if (meta.content !== color) meta.content = color;
+      root.style.backgroundColor = color;
+      doc.body.style.backgroundColor = color;
+    }
+
+    function observe() {
+      if (observer) observer.disconnect();
+      visible.clear();
+      // The dark themes use their own canvas, including a translucent Synthwave scene.
+      if (!touch.matches || current() !== "default") {
+        observer = null;
+        root.style.removeProperty("background-color");
+        doc.body.style.removeProperty("background-color");
+        if (meta.content !== byId(current()).color) meta.content = byId(current()).color;
+        return;
+      }
+      // Watch a thin strip at mid-screen. Pixel margins avoid percentage
+      // margins resolving against viewport width on tall or rotated screens.
+      const inset = Math.max(0, Math.floor(window.innerHeight / 2) - 1);
+      observer = new IntersectionObserver(function (entries, source) {
+        if (source !== observer) return;
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) visible.add(entry.target);
+          else visible.delete(entry.target);
+        });
+        applyColor();
+      }, { rootMargin: "-" + inset + "px 0px" });
+      sections.forEach(function (node) { observer.observe(node); });
+    }
+
+    // An observer can run on the first frame of a palette transition, when the
+    // previous background is still painted, even with reduced motion.
+    doc.addEventListener("transitionend", function (event) {
+      if (event.propertyName === "background-color" && visible.has(event.target)) applyColor();
+    });
+    observe();
+    window.addEventListener("resize", function () { if (observer) observe(); });
+    window.addEventListener("pageshow", function (event) { if (event.persisted) observe(); });
+    if (touch.addEventListener) touch.addEventListener("change", observe);
+    if (typeof JBOS.on === "function") JBOS.on("theme-change", observe);
+  }
+
   /* ---------- Synthwave scene: a fixed layer behind all content ---------- */
   let scene = null;
   function ensureScene(id) {
@@ -908,6 +966,7 @@
     ensureScene(active);
     syncMeta(byId(active));
     syncUI(active);
+    followSectionColor();
   })();
 
   // Another tab changed the theme: follow it quietly.
